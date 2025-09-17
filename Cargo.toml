@@ -3,4 +3,44 @@ name = "mvccIndex"
 version = "0.1.0"
 edition = "2024"
 
+[features]
+default = ["16k_page"]
+log_trace = []
+log_debug = []
+log_info = []
+log_warn = []
+log_error = []
+stat = []
+count_statistics = []
+
+# Page sizes. If page sizes are larger than 256k, pages will be heap allocated to avoid stack overflow.
+# Default is 16KB (defined in page.rs)
+test_page = []
+4k_page = []
+8k_page = []
+16k_page = []
+32k_page = []
+64k_page = []
+128k_page = []
+256k_page = ["heap_allocated_page"]
+512k_page = ["heap_allocated_page"]
+1m_page = ["heap_allocated_page"]
+heap_allocated_page = []
+
+# Old iterator for foster btree
+old_iter = []
+# Async IO only for write
+async_write = ["io-uring", "libc"]
+# Async IO with prefetching
+new_async_write = ["io-uring", "libc"]
+
+
+
 [dependencies]
+concurrent-queue = "2.5"
+io-uring = {version = "0.7", optional = true}
+libc = {version = "0.2", optional = true}
+chrono = "0.4"
+tempfile = "3.8"
+rand = { version = "0.8.5", features = ["small_rng"] }
+serde = { version = "1.0", features = ["derive"] }
